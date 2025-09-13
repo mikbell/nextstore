@@ -8,7 +8,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 const ProductCardSkeleton = () => {
 	return (
-		<Card>
+		<Card className="min-h-[400px]">
 			<Skeleton className="h-48 w-full rounded-t-xl" />
 
 			<CardContent>

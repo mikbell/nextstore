@@ -1,40 +1,26 @@
-import { prisma } from "@/lib/prisma";
-import ProductsPagination from "@/components/ProductsPagination";
-import { Suspense } from "react";
-import ProductsSkeleton from "@/components/ProductsSkeleton";
-import ProductsList from "@/components/ProductsList";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import FeaturedProducts from "@/components/featured-products";
+import FeaturedCategories from "@/components/featured-categories";
 
-// Tipo standard per i searchParams in Next.js 13+
-interface HomeProps {
-	searchParams: {
-		page?: string;
-	};
-}
-
-const pageSize = 3;
-
-const Home = async ({ searchParams }: HomeProps) => {
-	const page = Number(searchParams.page) || 1;
-	const total = await prisma.product.count();
-
-	const totalPages = Math.ceil(total / pageSize);
-	const hasPrevPage = page > 1;
-	const hasNextPage = page < totalPages;
-
+const HomePage = async () => {
 	return (
-		<main className="container mx-auto p-4">
-			<h1 className="text-3xl font-bold mb-6">Home</h1>
-			<Suspense key={page} fallback={<ProductsSkeleton />}>
-				<ProductsList page={page} pageSize={pageSize} />
-			</Suspense>
-			<ProductsPagination
-				page={page}
-				totalPages={totalPages}
-				hasNextPage={hasNextPage}
-				hasPrevPage={hasPrevPage}
-			/>
-		</main>
+		<div className="space-y-12">
+			<section className="relative h-[400px] bg-gradient-to-r from-indigo-600 to-purple-600 text-white flex flex-col items-center justify-center rounded-2xl shadow-lg px-6 text-center">
+				<h1 className="text-4xl font-bold mb-4">Benvenuto nel nostro shop!</h1>
+				<p className="text-lg mb-6 max-w-xl">
+					Scopri le ultime novità e le offerte speciali sui nostri prodotti.
+				</p>
+				<Button asChild size="lg" variant="secondary">
+					<Link href="/products">Vai ai prodotti</Link>
+				</Button>
+			</section>
+
+			<FeaturedCategories />
+
+			<FeaturedProducts />
+		</div>
 	);
 };
 
-export default Home;
+export default HomePage;

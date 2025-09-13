@@ -1,5 +1,5 @@
 import React from 'react'
-import ProductCardSkeleton from './ProductCardSkeleton'
+import ProductCardSkeleton from './product-card-skeleton'
 
 const ProductsSkeleton = () => {
   return (

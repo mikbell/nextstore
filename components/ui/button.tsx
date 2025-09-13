@@ -70,17 +70,18 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         disabled={isLoading || props.disabled}
         {...props}
       >
-        {/* Contenuto visibile del bottone */}
-        <span className={cn("flex items-center justify-center gap-2", { "opacity-0": isLoading })}>
-          {children}
-        </span>
-        
-        {/* Spinner di caricamento, visibile solo se isLoading è true */}
-        {isLoading && (
-          <span className="absolute inset-0 flex items-center justify-center">
-            <Loader2 className="size-4 animate-spin" />
+        {/* Contenuto combinato in un singolo elemento per asChild */}
+        <span className="relative flex items-center justify-center gap-2">
+          <span className={cn({ "opacity-0": isLoading })}>
+            {children}
           </span>
-        )}
+          {/* Spinner di caricamento, visibile solo se isLoading è true */}
+          {isLoading && (
+            <span className="absolute inset-0 flex items-center justify-center">
+              <Loader2 className="size-4 animate-spin" />
+            </span>
+          )}
+        </span>
       </Comp>
     )
   }

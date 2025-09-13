@@ -6,7 +6,6 @@
 
 generator client {
   provider = "prisma-client-js"
-  output   = "../app/generated/prisma"
 }
 
 datasource db {
@@ -17,7 +16,7 @@ datasource db {
 model Product {
   id          String    @id @default(cuid())
   name        String
-  description String
+  description String    @db.Text
   price       Float
   image       String
   slug        String    @unique
@@ -29,10 +28,10 @@ model Product {
 }
 
 model Category {
-  id       String    @id @default(cuid())
-  name     String
-  slug     String    @unique
-  products Product[]
+  id        String    @id @default(cuid())
+  name      String
+  slug      String    @unique
+  products  Product[]
   createdAt DateTime  @default(now())
   updatedAt DateTime  @updatedAt
 }
