@@ -1,9 +1,20 @@
 // types/index.ts
 import type { Product, Category } from "@prisma/client";
 
+// ====================================
+// CORE BUSINESS TYPES
+// ====================================
+
 // Extended product type with relations
 export interface ProductWithCategory extends Product {
   category: Category | null;
+}
+
+// Extended category with product count
+export interface CategoryWithCount extends Category {
+  _count?: {
+    products: number;
+  };
 }
 
 // Cart item type

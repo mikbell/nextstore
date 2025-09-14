@@ -29,6 +29,7 @@ const ProductsPage = async ({ searchParams }: ProductsProps) => {
 			</Suspense>
 			<ProductsPagination
 				page={page}
+				pageUri="/products"
 				totalPages={totalPages}
 				hasNextPage={hasNextPage}
 				hasPrevPage={hasPrevPage}

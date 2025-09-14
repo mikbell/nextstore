@@ -2,12 +2,16 @@
 import { prisma } from "@/lib/prisma";
 import ProductCard from "./product-card";
 
-import type { Product } from "@prisma/client";
+import type { Product, Category } from "@prisma/client";
+
+type ProductWithCategory = Product & {
+	category: Category | null;
+};
 
 interface ProductsListProps {
 	page: number;
 	pageSize: number;
-	products?: Product[];
+	products?: ProductWithCategory[];
 }
 
 const ProductsList = async ({
@@ -24,6 +28,7 @@ const ProductsList = async ({
 			prisma.product.findMany({
 				skip,
 				take: pageSize,
+				include: { category: true },
 				orderBy: { createdAt: "desc" },
 			}),
 			prisma.product.count(),
@@ -33,7 +38,7 @@ const ProductsList = async ({
 	}
 
 	return (
-		<>
+		<div>
 			<p className="mb-4 text-muted-foreground">
 				Mostrando {finalProducts.length} di {total} prodotti
 			</p>
@@ -42,7 +47,7 @@ const ProductsList = async ({
 					<ProductCard key={product.id} product={product} />
 				))}
 			</div>
-		</>
+		</div>
 	);
 };
 

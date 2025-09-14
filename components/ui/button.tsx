@@ -23,7 +23,7 @@ const Loader2 = (props: React.SVGProps<SVGSVGElement>) => (
 
 const buttonVariants = cva(
   // Stili di base: migliorati per transizioni, focus e interazione
-  "relative inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-transform duration-150 ease-in-out disabled:pointer-events-none disabled:opacity-50 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.98] shrink-0",
+  "relative inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-transform duration-150 ease-in-out disabled:pointer-events-none disabled:opacity-50 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.98] shrink-0 cursor-pointer",
   {
     variants: {
       variant: {

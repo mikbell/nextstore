@@ -26,7 +26,7 @@ const Navbar = ({ categories }: NavbarProps) => {
 			<div className="container flex h-16 items-center justify-between mx-auto">
 				<div className="flex items-center gap-6">
 					<Link href="/" className="flex items-center space-x-2">
-						<span className="font-bold text-xl">MyStore</span>
+						<span className="font-bold text-xl">Nextstore</span>
 					</Link>
 
 					{/* Desktop Navigation */}

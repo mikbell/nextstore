@@ -41,7 +41,6 @@ const SearchInput = () => {
 				placeholder="Cerca..."
 				value={query}
 				onChange={(e) => setQuery(e.target.value)}
-				className="w-[32rem]"
 			/>
 		</form>
 	);

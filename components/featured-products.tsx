@@ -12,13 +12,18 @@ const FeaturedProducts = async () => {
 	const featuredProducts = await prisma.product.findMany({
 		take: pageSize,
 		orderBy: { createdAt: "desc" },
+		include: { category: true },
 	});
 
 	return (
 		<section>
 			<h2 className="text-2xl font-bold mb-6">Novità</h2>
 			<Suspense fallback={<ProductsSkeleton />}>
-				<ProductsList page={1} pageSize={pageSize} products={featuredProducts} />
+				<ProductsList
+					page={1}
+					pageSize={pageSize}
+					products={featuredProducts}
+				/>
 			</Suspense>
 			<div className="flex justify-center mt-6">
 				<Button asChild variant="outline">

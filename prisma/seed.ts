@@ -26,7 +26,8 @@ async function main() {
 	});
 	const sportEOutdoor = await prisma.category.create({
 		data: { name: "Sport e Outdoor", slug: "sport-e-outdoor" },
-	}); // Define product data
+	});
+	
 
 	const productsData: Omit<Prisma.ProductCreateInput, "slug">[] = [
 		{
@@ -313,7 +314,7 @@ async function main() {
 			description:
 				"Bicicletta da corsa con telaio in alluminio leggero e cambio a 21 velocità. Perfetta per lunghe percorrenze e allenamenti su strada.",
 			price: 600,
-			image: "/images/bici-da-corsa-leggere.jpg",
+			image: "/images/bici-da-corsa-leggera.jpg",
 			category: { connect: { id: sportEOutdoor.id } },
 			inventory: 25,
 		},

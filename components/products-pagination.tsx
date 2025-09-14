@@ -13,9 +13,11 @@ import { useMemo } from "react";
 
 interface Props {
 	page: number;
+	pageUri: string;
 	totalPages: number;
 	hasNextPage: boolean;
 	hasPrevPage: boolean;
+	searchParams?: Record<string, string | undefined>;
 }
 
 // Funzione helper per generare i numeri di pagina da mostrare
@@ -51,11 +53,32 @@ const generatePagination = (currentPage: number, totalPages: number) => {
 	];
 };
 
+// Helper function to build URL with preserved search parameters
+const buildUrl = (baseUri: string, pageNum: number, searchParams?: Record<string, string | undefined>) => {
+	if (!searchParams) {
+		return `${baseUri}/?page=${pageNum}`;
+	}
+	
+	const params = new URLSearchParams();
+	params.set("page", pageNum.toString());
+	
+	// Add other search parameters while preserving them
+	Object.entries(searchParams).forEach(([key, value]) => {
+		if (value && key !== "page") {
+			params.set(key, value);
+		}
+	});
+	
+	return `${baseUri}?${params.toString()}`;
+};
+
 export default function ProductsPagination({
 	page,
+	pageUri,
 	totalPages,
 	hasNextPage,
 	hasPrevPage,
+	searchParams,
 }: Props) {
 	const paginationRange = useMemo(
 		() => generatePagination(page, totalPages),
@@ -68,10 +91,10 @@ export default function ProductsPagination({
 				{/* Pulsante Previous */}
 				<PaginationItem>
 					{hasPrevPage ? (
-						<PaginationPrevious href={`/?page=${page - 1}`} />
+						<PaginationPrevious href={buildUrl(pageUri, page - 1, searchParams)} />
 					) : (
 						<PaginationPrevious
-                            href={`/?page=${page - 1}`}
+                            href={buildUrl(pageUri, page - 1, searchParams)}
 							className="pointer-events-none text-muted-foreground"
 							aria-disabled
                             aria-label="Go to previous page"
@@ -88,7 +111,7 @@ export default function ProductsPagination({
 					) : (
 						<PaginationItem key={pageNumber}>
 							<PaginationLink
-								href={`/?page=${pageNumber}`}
+								href={buildUrl(pageUri, pageNumber, searchParams)}
 								isActive={page === pageNumber}>
 								{pageNumber}
 							</PaginationLink>
@@ -99,10 +122,10 @@ export default function ProductsPagination({
 				{/* Pulsante Next */}
 				<PaginationItem>
 					{hasNextPage ? (
-						<PaginationNext href={`/?page=${page + 1}`} />
+						<PaginationNext href={buildUrl(pageUri, page + 1, searchParams)} />
 					) : (
 						<PaginationNext
-                            href={`/?page=${page + 1}`}
+                            href={buildUrl(pageUri, page + 1, searchParams)}
 							className="pointer-events-none text-muted-foreground"
 							aria-disabled
 						/>

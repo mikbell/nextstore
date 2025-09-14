@@ -127,7 +127,7 @@ const ProductPage = async ({
 								)}
 							</CardTitle>
 
-							<AddToCartButton product={product} />
+							<AddToCartButton product={product} className="w-full"/>
 						</CardFooter>
 					</div>
 				</div>

@@ -4,7 +4,7 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { formatPrice } from "@/lib/utils";
-import { Product } from "@prisma/client";
+import { Product, Category } from "@prisma/client";
 import {
 	Card,
 	CardHeader,
@@ -16,10 +16,19 @@ import { Badge } from "@/components/ui/badge";
 import { useCart } from "@/hooks/use-cart";
 import AddToCartButton from "./add-to-cart-button";
 
-const ProductCard = ({ product }: { product: Product }) => {
+interface ProductWithCategory extends Product {
+	category: Category | null;
+}
+
+const ProductCard = ({ product }: { product: ProductWithCategory }) => {
 	const { getItemQuantity } = useCart();
 	const quantity = getItemQuantity(product.id);
 
+	if (!product) return null;
+
+	const handleCategoryClick = () => {
+		window.location.href = `/search/${product.category?.slug}`;
+	};
 	return (
 		<Card className="group hover:shadow-lg transition-all duration-200 hover:-translate-y-1 relative overflow-hidden">
 			<Link href={`/product/${product.slug}`} className="block">
@@ -62,14 +71,18 @@ const ProductCard = ({ product }: { product: Product }) => {
 				</div>
 
 				<CardContent className="p-4">
-					<CardHeader className="p-0 space-y-2">
-						<CardTitle className="text-base font-semibold line-clamp-2 hover:text-primary transition-colors">
+					<CardHeader className="flex-row items-center justify-between">
+						<CardTitle className="text-base font-semibold line-clamp-2 hover:text-primary group-hover:text-chart-1 transition-colors">
 							{product.name}
 						</CardTitle>
-						{product.description && (
-							<p className="text-sm text-muted-foreground line-clamp-2">
-								{product.description}
-							</p>
+
+						{product.category && (
+							<Badge
+								variant="secondary"
+								className="text-xs hover:text-chart-1 transition-colors"
+								onClick={handleCategoryClick}>
+								{product.category.name}
+							</Badge>
 						)}
 					</CardHeader>
 				</CardContent>
